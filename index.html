@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12月寝具（Bedding）专属寻品表</title>
+  <style>
+    :root {
+      --primary: #ee4d2d;
+      --primary-dark: #d73211;
+      --primary-soft: #fff4f1;
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2329;
+      --muted: #646a73;
+      --border: #e5e7eb;
+      --success: #0f766e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ee4d2d 0%, #ff6a3d 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(238, 77, 45, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .rules {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .filter-grid input,
+    .filter-grid select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .filter-grid input:focus,
+    .filter-grid select:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #f5b5a8;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-reset {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-reset:hover {
+      background: #f9fafb;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .stats-bar strong {
+      color: var(--primary-dark);
+      font-size: 16px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .product-card.has-invite {
+      border-color: #f6b8ac;
+      background: linear-gradient(180deg, #fffaf8 0%, #ffffff 36%);
+    }
+
+    .card-top {
+      display: flex;
+      gap: 12px;
+    }
+
+    .thumb-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 8px;
+      border: 1px solid #edf0f2;
+      background: #fafafa;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .badge-site {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .badge-cat {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .badge-prio {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .title-cn {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .sku-cn {
+      font-size: 13px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed #eceef2;
+    }
+
+    .target-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .sub-price {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .invite-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px dashed #ee4d2d;
+    }
+
+    .invite-box.empty {
+      background: #f8f9fa;
+      border-color: #d1d5db;
+    }
+
+    .invite-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .invite-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      user-select: all;
+    }
+
+    .invite-box.empty .invite-code {
+      font-family: inherit;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .btn-copy {
+      padding: 4px 10px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-copy.copied {
+      background: var(--success);
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d0d5dd;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .link-btn.primary-link {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #fff8f6;
+    }
+
+    .pagination {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #1f2329;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>12月寝具（Bedding）专属寻品表</h1>
+      <div class="rules">
+        <div>① <strong>邀请码已置顶展示</strong>：有邀请码的商品优先排在前面，点击“复制邀请码”即可直接跟卖，报满多个规格更容易出单。</div>
+        <div>② <strong>全中文清晰选品</strong>：商品名称、规格、站点均已转换为中文，方便快速核对货源与供货价。</div>
+        <div>③ <strong>暂无邀请码商品</strong>：可先点击链接查看原品与 1688 货源核价，随后联系对接招商 BD 匹配邀请码。</div>
+      </div>
+    </section>
+
+    <section class="filter-panel">
+      <div class="filter-grid">
+        <input id="keywordInput" type="text" placeholder="搜索中文品名 / 规格 / 邀请码..." />
+        <select id="siteSelect">
+          <option value="">全部站点（中文）</option>
+        </select>
+        <select id="catSelect">
+          <option value="">全部寝具类目</option>
+        </select>
+        <select id="prioSelect">
+          <option value="">全部销售优先级</option>
+          <option value="第一档优先级">第一档优先级</option>
+          <option value="第二档优先级">第二档优先级</option>
+          <option value="第三档优先级">第三档优先级</option>
+        </select>
+        <select id="sortSelect">
+          <option value="default">默认排序（邀请码优先）</option>
+          <option value="price_asc">目标价从低到高</option>
+          <option value="price_desc">目标价从高到低</option>
+        </select>
+      </div>
+
+      <div class="filter-bottom">
+        <div class="quick-actions">
+          <label class="toggle-chip">
+            <input id="onlyInviteCheckbox" type="checkbox" checked />
+            仅看有邀请码（可一键跟卖）
+          </label>
+          <button id="resetBtn" class="btn-reset" type="button">重置筛选</button>
+        </div>
+        <div id="dataSourceTip">正在加载寻品池数据...</div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div>共匹配 <strong id="matchedCount">0</strong> 款寝具商品</div>
+      <div id="pageInfo">第 1 / 1 页</div>
+    </div>
+
+    <section id="cardsGrid" class="cards-grid"></section>
+
+    <div class="pagination">
+      <button id="prevPageBtn" class="page-btn" type="button">上一页</button>
+      <span id="pageIndicator">1 / 1</span>
+      <button id="nextPageBtn" class="page-btn" type="button">下一页</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">已复制到剪贴板</div>
+
+  <script>
+    const PAGE_SIZE = 24;
+    let allItems = [];
+    let filteredItems = [];
+    let currentPage = 1;
+
+    const FALLBACK_ITEMS = [
+      {
+        title_cn: "加厚水洗棉床单四件套 亲肤透气",
+        sku_cn: "大号(Queen) · 奶白色",
+        site_cn: "泰国",
+        category_cn: "床单/枕套/抱枕套",
+        priority_cn: "第一档优先级",
+        target_price: "38.5",
+        price_1688: "22.0",
+        invite_code: "IVCN20261201001",
+        image_url: "",
+        shopee_url: "",
+        url_1688: ""
+      },
+      {
+        title_cn: "慢回弹护颈记忆枕 透气枕套款",
+        sku_cn: "标准单只装 · 浅灰色",
+        site_cn: "菲律宾",
+        category_cn: "枕头/抱枕",
+        priority_cn: "第一档优先级",
+        target_price: "29.0",
+        price_1688: "16.5",
+        invite_code: "",
+        image_url: "",
+        shopee_url: "",
+        url_1688: ""
+      }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function normalizeAndSort(items) {
+      return items.map(item => ({
+        title_cn: String(item.title_cn || "寝具同款爆品").trim(),
+        sku_cn: String(item.sku_cn || "常规规格").trim(),
+        site_cn: String(item.site_cn || "全站点").trim(),
+        category_cn: String(item.category_cn || "寝具").trim(),
+        priority_cn: String(item.priority_cn || "第三档优先级").trim(),
+        target_price: item.target_price !== undefined && item.target_price !== null ? String(item.target_price).trim() : "",
+        price_1688: item.price_1688 !== undefined && item.price_1688 !== null ? String(item.price_1688).trim() : "",
+        invite_code: String(item.invite_code || "").trim(),
+        image_url: String(item.image_url || "").trim(),
+        shopee_url: String(item.shopee_url || "").trim(),
+        url_1688: String(item.url_1688 || "").trim()
+      }));
+    }
+
+    function populateFilters(items) {
+      const siteSelect = document.getElementById("siteSelect");
+      const catSelect = document.getElementById("catSelect");
+
+      const sites = [...new Set(items.map(x => x.site_cn).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+      const cats = [...new Set(items.map(x => x.category_cn).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+
+      siteSelect.innerHTML = '<option value="">全部站点（中文）</option>' +
+        sites.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+      catSelect.innerHTML = '<option value="">全部寝具类目</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyFilters() {
+      const kw = document.getElementById("keywordInput").value.trim().toLowerCase();
+      const site = document.getElementById("siteSelect").value;
+      const cat = document.getElementById("catSelect").value;
+      const prio = document.getElementById("prioSelect").value;
+      const onlyInvite = document.getElementById("onlyInviteCheckbox").checked;
+      const sortMode = document.getElementById("sortSelect").value;
+
+      filteredItems = allItems.filter(item => {
+        if (onlyInvite && !item.invite_code) return false;
+        if (site && item.site_cn !== site) return false;
+        if (cat && item.category_cn !== cat) return false;
+        if (prio && item.priority_cn !== prio) return false;
+        if (kw) {
+          const hay = `${item.title_cn} ${item.sku_cn} ${item.invite_code} ${item.site_cn} ${item.category_cn}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const prioRank = { "第一档优先级": 1, "第二档优先级": 2, "第三档优先级": 3 };
+      filteredItems.sort((a, b) => {
+        const aHas = a.invite_code ? 0 : 1;
+        const bHas = b.invite_code ? 0 : 1;
+        if (aHas !== bHas) return aHas - bHas;
+
+        if (sortMode === "price_asc") {
+          const pa = parseFloat(a.target_price);
+          const pb = parseFloat(b.target_price);
+          if (!isNaN(pa) && !isNaN(pb) && pa !== pb) return pa - pb;
+        } else if (sortMode === "price_desc") {
+          const pa = parseFloat(a.target_price);
+          const pb = parseFloat(b.target_price);
+          if (!isNaN(pa) && !isNaN(pb) && pa !== pb) return pb - pa;
+        }
+
+        return (prioRank[a.priority_cn] || 9) - (prioRank[b.priority_cn] || 9);
+      });
+
+      currentPage = 1;
+      render();
+    }
+
+    function render() {
+      const total = filteredItems.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+      document.getElementById("matchedCount").textContent = total.toLocaleString();
+      document.getElementById("pageInfo").textContent = `第 ${currentPage} / ${totalPages} 页`;
+      document.getElementById("pageIndicator").textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageSlice = filteredItems.slice(start, start + PAGE_SIZE);
+      const grid = document.getElementById("cardsGrid");
+
+      if (!pageSlice.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#646a73;background:#fff;border-radius:12px;">暂无符合条件的寝具商品，试试取消“仅看有邀请码”或重置筛选。</div>';
+        return;
+      }
+
+      grid.innerHTML = pageSlice.map(item => {
+        const hasInvite = Boolean(item.invite_code);
+        const imgHtml = item.image_url
+          ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title_cn)}" loading="lazy" onerror="this.parentElement.textContent='暂无图片'" />`
+          : "暂无图片";
+
+        const priceText = item.target_price ? `¥${escapeHtml(item.target_price)}` : "待核价";
+        const p1688Text = item.price_1688 ? `1688参考：¥${escapeHtml(item.price_1688)}` : "";
+
+        const inviteHtml = hasInvite
+          ? `
+            <div class="invite-box">
+              <div>
+                <div class="invite-label">邀请码（置顶可跟卖）</div>
+                <div class="invite-code">${escapeHtml(item.invite_code)}</div>
+              </div>
+              <button class="btn-copy" type="button" data-code="${escapeHtml(item.invite_code)}">复制邀请码</button>
+            </div>
+          `
+          : `
+            <div class="invite-box empty">
+              <div>
+                <div class="invite-label">邀请码状态</div>
+                <div class="invite-code">暂无邀请码（请联系BD匹配）</div>
+              </div>
+            </div>
+          `;
+
+        const shopeeBtn = item.shopee_url
+          ? `<a class="link-btn primary-link" href="${escapeHtml(item.shopee_url)}" target="_blank" rel="noopener noreferrer">查看原品 &gt;&gt;</a>`
+          : `<span class="link-btn" style="opacity:0.5;">暂无原品链接</span>`;
+
+        const alibabaBtn = item.url_1688
+          ? `<a class="link-btn" href="${escapeHtml(item.url_1688)}" target="_blank" rel="noopener noreferrer">1688货源</a>`
+          : "";
+
+        return `
+          <article class="product-card ${hasInvite ? "has-invite" : ""}">
+            <div class="card-top">
+              <div class="thumb-box">${imgHtml}</div>
+              <div class="card-main">
+                <div class="badges">
+                  <span class="badge badge-site">${escapeHtml(item.site_cn)}</span>
+                  <span class="badge badge-cat">${escapeHtml(item.category_cn)}</span>
+                  <span class="badge badge-prio">${escapeHtml(item.priority_cn)}</span>
+                </div>
+                <div class="title-cn">${escapeHtml(item.title_cn)}</div>
+                <div class="sku-cn">规格：${escapeHtml(item.sku_cn)}</div>
+              </div>
+            </div>
+
+            <div class="price-row">
+              <span class="target-price">${priceText}</span>
+              <span class="sub-price">${escapeHtml(p1688Text)}</span>
+            </div>
+
+            ${inviteHtml}
+
+            <div class="card-footer">
+              ${shopeeBtn}
+              ${alibabaBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const code = btn.getAttribute("data-code");
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const orig = btn.textContent;
+          btn.textContent = "已复制";
+          btn.classList.add("copied");
+          showToast(`已复制邀请码：${code}`);
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1500);
+        });
+      });
+    }
+
+    async function init() {
+      try {
+        const resp = await fetch("./data.json", { cache: "no-store" });
+        if (!resp.ok) throw new Error("data.json not found");
+        const json = await resp.json();
+        allItems = normalizeAndSort(Array.isArray(json) ? json : (json.items || []));
+        document.getElementById("dataSourceTip").textContent = `已加载 12月寝具池（共 ${allItems.length} 条）`;
+      } catch (_) {
+        allItems = normalizeAndSort(FALLBACK_ITEMS);
+        document.getElementById("dataSourceTip").textContent = "当前为示例预览数据（上传 data.json 后自动切换全量）";
+      }
+
+      populateFilters(allItems);
+      applyFilters();
+    }
+
+    ["keywordInput", "siteSelect", "catSelect", "prioSelect", "sortSelect", "onlyInviteCheckbox"].forEach(id => {
+      document.getElementById(id).addEventListener("input", applyFilters);
+      document.getElementById(id).addEventListener("change", applyFilters);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("keywordInput").value = "";
+      document.getElementById("siteSelect").value = "";
+      document.getElementById("catSelect").value = "";
+      document.getElementById("prioSelect").value = "";
+      document.getElementById("sortSelect").value = "default";
+      document.getElementById("onlyInviteCheckbox").checked = false;
+      applyFilters();
+    });
+
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      currentPage -= 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      currentPage += 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    init();
+  </script>
+</body>
+</html>
